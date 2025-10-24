@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import custom components and utilities */
+@import './components.css';
+@import './utilities.css';

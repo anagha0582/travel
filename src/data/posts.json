@@ -1,0 +1,138 @@
+{
+  "destinations": [
+    {
+      "id": 1,
+      "title": "Mountain Adventures",
+      "description": "Conquer majestic peaks, breathe in fresh mountain air, and experience the thrill of high-altitude adventures in the world's most stunning ranges.",
+      "type": "Adventure",
+      "location": "Swiss Alps, Himalayas, Rocky Mountains",
+      "duration": "7-14 days",
+      "price": "From $1,200",
+      "image": "assets/images/s-1.avif",
+      "tags": ["mountains", "hiking", "adventure", "nature", "trekking"]
+    },
+    {
+      "id": 2,
+      "title": "Tropical Paradises",
+      "description": "Relax on pristine beaches, swim in crystal-clear waters, and immerse yourself in the vibrant culture of tropical island destinations.",
+      "type": "Beach",
+      "location": "Maldives, Bali, Caribbean Islands",
+      "duration": "5-10 days",
+      "price": "From $800",
+      "image": "assets/images/s-2.avif",
+      "tags": ["beach", "tropical", "islands", "relaxation", "diving"]
+    },
+    {
+      "id": 3,
+      "title": "Forest Retreats",
+      "description": "Escape to lush forests, spot exotic wildlife, and reconnect with nature in some of the world's most beautiful wilderness areas.",
+      "type": "Nature",
+      "location": "Amazon Rainforest, African Safari, Costa Rica",
+      "duration": "6-12 days",
+      "price": "From $900",
+      "image": "assets/images/s-3.avif",
+      "tags": ["forest", "wildlife", "nature", "eco-tourism", "safari"]
+    },
+    {
+      "id": 4,
+      "title": "Cultural Heritage Tours",
+      "description": "Explore ancient civilizations, visit UNESCO World Heritage sites, and immerse yourself in rich cultural traditions.",
+      "type": "Cultural",
+      "location": "Rome, Athens, Machu Picchu, Angkor Wat",
+      "duration": "8-15 days",
+      "price": "From $1,100",
+      "image": "assets/images/banner-img.avif",
+      "tags": ["culture", "history", "heritage", "ancient", "museums"]
+    },
+    {
+      "id": 5,
+      "title": "City Escapes",
+      "description": "Discover vibrant cities, enjoy world-class dining, and experience the energy of metropolitan destinations.",
+      "type": "Urban",
+      "location": "New York, Tokyo, Paris, London",
+      "duration": "3-7 days",
+      "price": "From $600",
+      "image": "assets/images/s-1.avif",
+      "tags": ["city", "urban", "shopping", "dining", "nightlife"]
+    },
+    {
+      "id": 6,
+      "title": "Desert Expeditions",
+      "description": "Experience the magic of vast deserts, witness stunning sunsets, and discover ancient oases and nomadic cultures.",
+      "type": "Desert",
+      "location": "Sahara Desert, Atacama Desert, Arabian Desert",
+      "duration": "5-9 days",
+      "price": "From $950",
+      "image": "assets/images/s-2.avif",
+      "tags": ["desert", "expedition", "nomadic", "sunset", "adventure"]
+    }
+  ],
+  "guides": [
+    {
+      "id": 1,
+      "name": "Samuel Johnson",
+      "specialty": "Mountain Guide",
+      "experience": "8 years",
+      "description": "With 8 years of experience leading mountain expeditions, Samuel ensures safe and memorable adventures in the world's most challenging terrains.",
+      "image": "assets/images/t-2.avif",
+      "tags": ["mountains", "hiking", "safety", "expedition"]
+    },
+    {
+      "id": 2,
+      "name": "Marcus Chen",
+      "specialty": "Cultural Guide",
+      "experience": "6 years",
+      "description": "A local culture expert who brings destinations to life with fascinating stories and deep insights into local traditions and history.",
+      "image": "assets/images/t-3.avif",
+      "tags": ["culture", "history", "local", "traditions"]
+    },
+    {
+      "id": 3,
+      "name": "Alan Rodriguez",
+      "specialty": "Adventure Specialist",
+      "experience": "5 years",
+      "description": "Specializing in extreme sports and adventure travel, Alan creates thrilling experiences for adrenaline-seeking travelers.",
+      "image": "assets/images/t-2.avif",
+      "tags": ["adventure", "extreme", "sports", "thrilling"]
+    },
+    {
+      "id": 4,
+      "name": "David Smith",
+      "specialty": "Wildlife Expert",
+      "experience": "7 years",
+      "description": "A passionate wildlife photographer and conservationist who leads eco-tours and helps travelers connect with nature responsibly.",
+      "image": "assets/images/t-3.avif",
+      "tags": ["wildlife", "photography", "eco-tourism", "conservation"]
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "title": "24/7 Support",
+      "description": "Our dedicated support team is available around the clock to assist you with any questions or concerns during your travels.",
+      "icon": "fas fa-comments",
+      "tags": ["support", "help", "assistance", "24/7"]
+    },
+    {
+      "id": 2,
+      "title": "Expert Guides",
+      "description": "Travel with certified local guides who know the best hidden gems and can share fascinating stories about each destination.",
+      "icon": "fas fa-user-friends",
+      "tags": ["guides", "local", "expert", "knowledge"]
+    },
+    {
+      "id": 3,
+      "title": "Best Deals",
+      "description": "Get exclusive access to the best travel deals, early bird discounts, and special offers that save you money on every trip.",
+      "icon": "fas fa-rocket",
+      "tags": ["deals", "discounts", "offers", "savings"]
+    },
+    {
+      "id": 4,
+      "title": "Safety First",
+      "description": "Your safety is our top priority. All our tours are fully insured and follow strict safety protocols for peace of mind.",
+      "icon": "fas fa-star",
+      "tags": ["safety", "insurance", "security", "peace of mind"]
+    }
+  ]
+}

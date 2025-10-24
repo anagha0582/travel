@@ -1,0 +1,22 @@
+{
+  "name": "travel-landing-page",
+  "version": "1.0.0",
+  "description": "A responsive travel agency landing page built with Tailwind CSS and vanilla JavaScript",
+  "main": "index.html",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/css/tailwind.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/css/tailwind.css -o ./dist/output.css"
+  },
+  "keywords": [
+    "travel",
+    "tailwind",
+    "responsive",
+    "landing-page"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.3.0",
+    "postcss": "^8.4.31"
+  }
+}

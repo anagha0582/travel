@@ -1,0 +1,1057 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Stay</title>
+    <!-- currently we added the latest version of tailwind -- which may not work on my design do we gonna use the --- most stable version of it  -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    <link rel="stylesheet" href="dist/output.css" />
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- EmailJS Library for Email Sending -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'travel-blue' : '#1e3a8a',
+                        'travel-red': '#dc2626'
+                    }
+                }
+            }
+        }
+        
+        // Initialize EmailJS
+        (function(){
+            emailjs.init("YOUR_PUBLIC_KEY"); // Will be set in components.js
+        })();
+    </script>
+
+</head>
+
+<body class="font-sans">
+
+    <!-- lets start tailwind -- :)  -->
+
+    <header role="banner">
+        <nav class="fixed top-0 w-full bg-white shadow-md z-50" role="navigation" aria-label="Main navigation">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-3xl font-bold text-travel-blue" role="heading" aria-level="1">Travel Agency</h1>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-6">
+                            <a href="#home" data-section="home" role="menuitem" tabindex="0"
+                                class="text-gray-700 hover:text-travel-blue px-3 py-2 text-sm font-medium transition duration-300 nav-link" aria-label="Navigate to Home section">Home</a>
+                            <a href="#about" data-section="about" role="menuitem" tabindex="0"
+                                class="text-gray-700 hover:text-travel-blue px-3 py-2 text-sm font-medium transition duration-300 nav-link" aria-label="Navigate to About Us section">About Us</a>
+                            <a href="#destinations" data-section="destinations" role="menuitem" tabindex="0"
+                                class="text-gray-700 hover:text-travel-blue px-3 py-2 text-sm font-medium transition duration-300 nav-link" aria-label="Navigate to Destinations section">Destinations</a>
+                            <a href="#contact" data-section="contact" role="menuitem" tabindex="0"
+                                class="text-gray-700 hover:text-travel-blue px-3 py-2 text-sm font-medium transition duration-300 nav-link" aria-label="Navigate to Contact Us section">Contact Us</a>
+                        </div>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="hidden md:block relative">
+                        <div class="search-container relative">
+                            <label for="search-input" class="sr-only">Search destinations</label>
+                            <input type="text" id="search-input" placeholder="Search destinations..." aria-label="Search destinations" role="searchbox"
+                                class="w-64 px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-travel-blue transition duration-300">
+                            <button id="search-btn" class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-travel-blue transition duration-300" aria-label="Search" tabindex="0">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div id="search-results" class="absolute top-full left-0 w-64 bg-white border border-gray-200 rounded-lg shadow-lg mt-1 hidden z-50">
+                            <!-- Search results will be populated here -->
+                        </div>
+                    </div>
+
+                    <div class="hidden md:block">
+                        <button
+                            class="bg-gray-200 text-gray-800 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-300 transition duration 200">
+                            Sign Up
+                        </button>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden">
+                        <button id="mobile-menu-button" class="text-gray-700 hover:text-travel-blue focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
+                            <i class="fas fa-bars text-xl" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden bg-white shadow-lg hidden">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+            <a href="#home" data-section="home"
+                class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-travel-blue hover:bg-gray-50 transition duration-300 nav-link">Home</a>
+            <a href="#about" data-section="about"
+                class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-travel-blue hover:bg-gray-50 transition duration-300 nav-link">About Us</a>
+            <a href="#destinations" data-section="destinations"
+                class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-travel-blue hover:bg-gray-50 transition duration-300 nav-link">Destinations</a>
+            <a href="#contact" data-section="contact"
+                class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-travel-blue hover:bg-gray-50 transition duration-300 nav-link">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- lets make banner  -->
+
+    <section class="relative h-screen overflow-hidden" id="home">
+        <!-- Hero Slider (fills viewport behind content) -->
+        <div class="hero-slider absolute inset-0 w-full h-full">
+            <!-- Slide 1 -->
+            <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 opacity-100"
+                style="background-image: url(src/assets/images/banner-img.avif);">
+                <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 opacity-0"
+                style="background-image: url(src/assets/images/s-1.avif);">
+                <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 opacity-0"
+                style="background-image: url(src/assets/images/s-2.avif);">
+                <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="hero-slide absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 opacity-0"
+                style="background-image: url(src/assets/images/s-3.avif);">
+            <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            </div>
+        </div>
+
+        <!-- Hero Content (perfectly centered) -->
+        <div class="relative z-10 h-full flex flex-col items-center justify-center text-center text-white px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 hero-title">Explore The World</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-4xl mx-auto leading-relaxed hero-description">
+                Discover breathtaking destinations, create unforgettable memories, and embark on the adventure of a lifetime. 
+                From tropical beaches to mountain peaks, we make your travel dreams come true.
+            </p>
+            <button
+                class="bg-travel-red text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-red-700 hover:scale-105 transform transition duration-300 shadow-lg">
+                Get Started
+            </button>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+            <div class="flex space-x-2">
+                <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition duration-300 active" data-slide="0"></button>
+                <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition duration-300" data-slide="1"></button>
+                <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition duration-300" data-slide="2"></button>
+                <button class="slider-dot w-3 h-3 rounded-full bg-white opacity-50 hover:opacity-100 transition duration-300" data-slide="3"></button>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="slider-nav absolute left-4 top-1/2 -translate-y-1/2 z-20 text-white text-2xl hover:text-travel-red transition duration-300" id="prev-slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav absolute right-4 top-1/2 -translate-y-1/2 z-20 text-white text-2xl hover:text-travel-red transition duration-300" id="next-slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </section>
+
+    <!-- lets make about us section  -->
+
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    Why Choose Us
+                </h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    We're passionate about travel and committed to providing you with exceptional experiences. 
+                    Our expert team ensures every journey is safe, memorable, and perfectly tailored to your needs.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-travel-blue mb-4">
+                        <i class="fas fa-comments text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-4">
+                        24/7 Support
+                    </h3>
+                    <p class="text-gray-600">
+                        Our dedicated support team is available around the clock to assist you with any questions or concerns during your travels.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-travel-blue mb-4">
+                        <i class="fas fa-user-friends text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-4">
+                        Expert Guides
+                    </h3>
+                    <p class="text-gray-600">
+                        Travel with certified local guides who know the best hidden gems and can share fascinating stories about each destination.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-travel-blue mb-4">
+                        <i class="fas fa-rocket text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-4">
+                        Best Deals
+                    </h3>
+                    <p class="text-gray-600">
+                        Get exclusive access to the best travel deals, early bird discounts, and special offers that save you money on every trip.
+                    </p>
+                </div>
+                <div class="bg-white rounded-lg p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="text-travel-blue mb-4">
+                        <i class="fas fa-star text-5xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-4">
+                        Safety First
+                    </h3>
+                    <p class="text-gray-600">
+                        Your safety is our top priority. All our tours are fully insured and follow strict safety protocols for peace of mind.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="destinations" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    Top Destinations
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-gray-900 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="h-64 relative overflow-hidden">
+                        <video class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" autoplay muted loop>
+                            <source src="src/assets/videos/forest.mp4" type="video/mp4">
+                            <!-- Fallback image if video doesn't load -->
+                            <div class="h-full bg-cover bg-center" style="background-image: url(src/assets/images/forest.jpg);"></div>
+                        </video>
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-4">
+                            Forest Retreats
+                        </h3>
+                        <p class="text-gray-300">
+                            Conquer majestic peaks, breathe in fresh mountain air, and experience the thrill of high-altitude adventures in the world's most stunning ranges.
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="bg-gray-900 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="h-64 relative overflow-hidden">
+                        <video class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" autoplay muted loop>
+                            <source src="src/assets/videos/beach.mp4" type="video/mp4">
+                            <!-- Fallback image if video doesn't load -->
+                            <div class="h-full bg-cover bg-center" style="background-image: url(src/assets/images/s-2.avif);"></div>
+                        </video>
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-4">
+                            Tropical Paradises
+                        </h3>
+                        <p class="text-gray-300">
+                            Relax on pristine beaches, swim in crystal-clear waters, and immerse yourself in the vibrant culture of tropical island destinations.
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="bg-gray-900 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div class="h-64 relative overflow-hidden">
+                        <video class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" autoplay muted loop>
+                            <source src="src/assets/videos/lake.mp4" type="video/mp4">
+                            <!-- Fallback image if video doesn't load -->
+                            <div class="h-full bg-cover bg-center" style="background-image: url(src/assets/images/s-3.avif);"></div>
+                        </video>
+                        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-white mb-4">
+                            Forest Retreats
+                        </h3>
+                        <p class="text-gray-300">
+                            Escape to lush forests, spot exotic wildlife, and reconnect with nature in some of the world's most beautiful wilderness areas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- lets make another section  -->
+
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    How It Works
+                </h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    Planning your perfect trip is simple with our streamlined process. From inspiration to adventure, we make travel planning effortless.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="text-center mb-8 md:mb-0">
+                    <div
+                        class="bg-travel-blue text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                        1
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-4">Choose Your Destination</h3>
+                    <p class="text-gray-600 max-w-sm">Browse our curated collection of destinations and select the perfect location for your next adventure.</p>
+                </div>
+
+                <div class="hidden md:block text-travel-blue text-xl mx-8 "><i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="text-center mb-8 md:mb-0">
+                    <div
+                        class="bg-travel-blue text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                        2
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-4">Customize Your Trip</h3>
+                    <p class="text-gray-600 max-w-sm">Personalize your itinerary with activities, accommodations, and experiences that match your interests and budget.</p>
+                </div>
+
+                <div class="hidden md:block text-travel-blue text-xl mx-8 "><i class="fa-solid fa-arrow-right"></i>
+                </div>
+
+                <div class="text-center mb-8 md:mb-0">
+                    <div
+                        class="bg-travel-blue text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-4">
+                        3
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-4">Book & Travel</h3>
+                    <p class="text-gray-600 max-w-sm">Confirm your booking and embark on your journey with our comprehensive travel support and guidance.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section id="team" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-travel-red text-sm font-semibold mb-2 ">Driven by Excellence</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    Our Expert Guides
+                </h2>
+                <p class=" text-center text-gray-600 max-w-4xl mx-auto">
+                    Meet our passionate team of travel experts who will make your journey unforgettable with their local knowledge and genuine enthusiasm.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 bg-cover bg-center ring-4 ring-travel-blue ring-opacity-20"
+                        style="background-image: url(src/assets/images/t-2.avif);">
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-2">Samuel Johnson</h3>
+                    <p class="text-travel-red font-medium mb-2 ">Mountain Guide</p>
+                    <p class="text-gray-600 text-sm">With 8 years of experience leading mountain expeditions, Sarah ensures safe and memorable adventures in the world's most challenging terrains.</p>
+
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 bg-cover bg-center ring-4 ring-travel-blue ring-opacity-20"
+                        style="background-image: url(src/assets/images/t-3.avif);">
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-2">Marcus Chen</h3>
+                    <p class="text-travel-red font-medium mb-2 ">Cultural Guide</p>
+                    <p class="text-gray-600 text-sm">A local culture expert who brings destinations to life with fascinating stories and deep insights into local traditions and history.</p>
+
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 bg-cover bg-center ring-4 ring-travel-blue ring-opacity-20"
+                        style="background-image: url(src/assets/images/t-2.avif);">
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-2">Alan Rodriguez</h3>
+                    <p class="text-travel-red font-medium mb-2 ">Adventure Specialist</p>
+                    <p class="text-gray-600 text-sm">Specializing in extreme sports and adventure travel, Elena creates thrilling experiences for adrenaline-seeking travelers.</p>
+
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-4 bg-cover bg-center ring-4 ring-travel-blue ring-opacity-20"
+                        style="background-image: url(src/assets/images/t-3.avif);">
+                    </div>
+                    <h3 class="text-xl font-semibold text-travel-blue mb-2">David Smith</h3>
+                    <p class="text-travel-red font-medium mb-2 ">Wildlife Expert</p>
+                    <p class="text-gray-600 text-sm">A passionate wildlife photographer and conservationist who leads eco-tours and helps travelers connect with nature responsibly.</p>
+
+                    <div class="flex justify-center space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover-text-travel-blue transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm;px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">Ready to Explore?</h2>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Don't wait for the perfect moment - create it! Book your next adventure today and start making memories that will last a lifetime. 
+                        Our team is here to help you plan the trip of your dreams.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg p-8 shadow-lg">
+                    <h2 class="text-4xl md:text-4xl font-bold text-travel-blue mb-6">
+                        Get 40% OFF Your First Trip
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Join thousands of satisfied travelers and save big on your first adventure. 
+                        Enter your email below to claim this exclusive offer!
+                    </p>
+
+                    <div class="space-y-4">
+                        <input type="email" placeholder="Enter your email address"
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-travel-blue">
+                        <button class="w-full bg-travel-red text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300">
+                            Claim Your Discount
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Types Tabs Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    Choose Your Adventure Style
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover different types of travel experiences tailored to your interests and preferences.
+                </p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex flex-wrap justify-center mb-12">
+                <button class="tab-button active px-6 py-3 mx-2 mb-4 bg-white text-travel-blue border-2 border-travel-blue rounded-lg font-semibold transition duration-300 hover:bg-travel-blue hover:text-white" data-tab="adventure">
+                    <i class="fas fa-mountain mr-2"></i>Adventure
+                </button>
+                <button class="tab-button px-6 py-3 mx-2 mb-4 bg-white text-gray-600 border-2 border-gray-300 rounded-lg font-semibold transition duration-300 hover:bg-travel-blue hover:text-white" data-tab="relaxation">
+                    <i class="fas fa-umbrella-beach mr-2"></i>Relaxation
+                </button>
+                <button class="tab-button px-6 py-3 mx-2 mb-4 bg-white text-gray-600 border-2 border-gray-300 rounded-lg font-semibold transition duration-300 hover:bg-travel-blue hover:text-white" data-tab="culture">
+                    <i class="fas fa-landmark mr-2"></i>Culture
+                </button>
+                <button class="tab-button px-6 py-3 mx-2 mb-4 bg-white text-gray-600 border-2 border-gray-300 rounded-lg font-semibold transition duration-300 hover:bg-travel-blue hover:text-white" data-tab="wildlife">
+                    <i class="fas fa-paw mr-2"></i>Wildlife
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Adventure Tab -->
+                <div class="tab-panel active transition-all duration-300 ease-in-out" id="adventure">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-mountain text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Mountain Climbing</h3>
+                            <p class="text-gray-600 mb-4">Conquer the world's highest peaks with expert guides and safety equipment.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Professional climbing gear included</li>
+                                <li>• Certified mountain guides</li>
+                                <li>• Safety training sessions</li>
+                                <li>• 7-14 day expeditions</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-water text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">White Water Rafting</h3>
+                            <p class="text-gray-600 mb-4">Experience thrilling rapids and stunning river landscapes.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Grade III-V rapids</li>
+                                <li>• Safety equipment provided</li>
+                                <li>• Professional river guides</li>
+                                <li>• 1-3 day adventures</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-parachute-box text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Skydiving</h3>
+                            <p class="text-gray-600 mb-4">Jump from 15,000 feet and experience the ultimate adrenaline rush.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Tandem jumps available</li>
+                                <li>• Professional instructors</li>
+                                <li>• Video recording included</li>
+                                <li>• Half-day experiences</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relaxation Tab -->
+                <div class="tab-panel hidden transition-all duration-300 ease-in-out" id="relaxation">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-spa text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Spa Retreats</h3>
+                            <p class="text-gray-600 mb-4">Rejuvenate your mind and body with luxurious spa treatments.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Massage therapy sessions</li>
+                                <li>• Hot spring experiences</li>
+                                <li>• Meditation classes</li>
+                                <li>• 3-7 day retreats</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-umbrella-beach text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Beach Getaways</h3>
+                            <p class="text-gray-600 mb-4">Relax on pristine beaches with crystal-clear waters.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Private beach access</li>
+                                <li>• Water sports equipment</li>
+                                <li>• Beachside dining</li>
+                                <li>• 5-10 day packages</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-leaf text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Wellness Retreats</h3>
+                            <p class="text-gray-600 mb-4">Focus on your health and well-being in serene environments.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Yoga and meditation</li>
+                                <li>• Healthy cuisine</li>
+                                <li>• Fitness activities</li>
+                                <li>• 7-14 day programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Culture Tab -->
+                <div class="tab-panel hidden transition-all duration-300 ease-in-out" id="culture">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-landmark text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Historical Tours</h3>
+                            <p class="text-gray-600 mb-4">Explore ancient civilizations and UNESCO World Heritage sites.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Expert local guides</li>
+                                <li>• Museum visits included</li>
+                                <li>• Cultural workshops</li>
+                                <li>• 5-10 day tours</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-utensils text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Culinary Experiences</h3>
+                            <p class="text-gray-600 mb-4">Discover local flavors and traditional cooking methods.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Cooking classes</li>
+                                <li>• Market tours</li>
+                                <li>• Wine tastings</li>
+                                <li>• 3-7 day experiences</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-music text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Art & Music Tours</h3>
+                            <p class="text-gray-600 mb-4">Immerse yourself in local arts, music, and cultural performances.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Gallery visits</li>
+                                <li>• Live performances</li>
+                                <li>• Art workshops</li>
+                                <li>• 4-8 day programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wildlife Tab -->
+                <div class="tab-panel hidden transition-all duration-300 ease-in-out" id="wildlife">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-camera text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Photography Safaris</h3>
+                            <p class="text-gray-600 mb-4">Capture amazing wildlife photos with professional guidance.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Professional photography tips</li>
+                                <li>• Equipment rental available</li>
+                                <li>• Early morning game drives</li>
+                                <li>• 5-10 day safaris</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-fish text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Marine Life Tours</h3>
+                            <p class="text-gray-600 mb-4">Explore underwater worlds and marine ecosystems.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Snorkeling equipment</li>
+                                <li>• Marine biologist guides</li>
+                                <li>• Conservation education</li>
+                                <li>• 3-7 day programs</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition duration-300">
+                            <div class="text-travel-blue mb-4">
+                                <i class="fas fa-tree text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-travel-blue mb-4">Eco-Tours</h3>
+                            <p class="text-gray-600 mb-4">Learn about conservation and sustainable travel practices.</p>
+                            <ul class="text-sm text-gray-500 space-y-1">
+                                <li>• Conservation projects</li>
+                                <li>• Sustainable practices</li>
+                                <li>• Local community visits</li>
+                                <li>• 7-14 day experiences</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    What Our Travelers Say
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Don't just take our word for it. Here's what our amazing travelers have to say about their experiences with us.
+                </p>
+            </div>
+
+            <!-- Testimonials Slider -->
+            <div class="testimonials-slider relative">
+                <div class="testimonials-container overflow-hidden">
+                    <div class="testimonials-track flex transition-transform duration-500 ease-in-out">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide w-full flex-shrink-0 px-4">
+                            <div class="bg-gray-50 rounded-lg p-8 shadow-lg max-w-4xl mx-auto">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-travel-blue rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                        S
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-travel-blue">Sarah Mitchell</h4>
+                                        <p class="text-gray-600">Adventure Enthusiast</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg leading-relaxed italic">
+                                    "The mountain expedition was absolutely incredible! Our guide Samuel was knowledgeable and made us feel safe throughout the entire journey. The views were breathtaking and the experience was worth every penny."
+                                </p>
+                                <div class="flex text-yellow-400 mt-4">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide w-full flex-shrink-0 px-4">
+                            <div class="bg-gray-50 rounded-lg p-8 shadow-lg max-w-4xl mx-auto">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-travel-red rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                        M
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-travel-blue">Michael Chen</h4>
+                                        <p class="text-gray-600">Cultural Explorer</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg leading-relaxed italic">
+                                    "Marcus's cultural tour was phenomenal! He shared fascinating stories about local traditions and took us to hidden gems we never would have found on our own. Highly recommended for anyone interested in authentic experiences."
+                                </p>
+                                <div class="flex text-yellow-400 mt-4">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide w-full flex-shrink-0 px-4">
+                            <div class="bg-gray-50 rounded-lg p-8 shadow-lg max-w-4xl mx-auto">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                        E
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-travel-blue">Emma Rodriguez</h4>
+                                        <p class="text-gray-600">Adventure Seeker</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg leading-relaxed italic">
+                                    "Alan's adventure tour was exactly what I was looking for! The extreme sports activities were thrilling and well-organized. The safety measures were top-notch, and I felt completely secure throughout the experience."
+                                </p>
+                                <div class="flex text-yellow-400 mt-4">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 4 -->
+                        <div class="testimonial-slide w-full flex-shrink-0 px-4">
+                            <div class="bg-gray-50 rounded-lg p-8 shadow-lg max-w-4xl mx-auto">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                        D
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-travel-blue">David Kim</h4>
+                                        <p class="text-gray-600">Nature Lover</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg leading-relaxed italic">
+                                    "David's wildlife photography tour was a dream come true! His knowledge of animal behavior and conservation was impressive. We saw incredible wildlife and learned so much about responsible eco-tourism."
+                                </p>
+                                <div class="flex text-yellow-400 mt-4">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonials Navigation -->
+                <button class="testimonials-nav absolute left-4 top-1/2 transform -translate-y-1/2 z-10 text-travel-blue text-2xl hover:text-travel-red transition duration-300" id="prev-testimonial">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="testimonials-nav absolute right-4 top-1/2 transform -translate-y-1/2 z-10 text-travel-blue text-2xl hover:text-travel-red transition duration-300" id="next-testimonial">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <!-- Testimonials Dots -->
+                <div class="flex justify-center mt-8 space-x-2">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-travel-blue transition duration-300 active" data-testimonial="0"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-travel-blue transition duration-300" data-testimonial="1"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-travel-blue transition duration-300" data-testimonial="2"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 hover:bg-travel-blue transition duration-300" data-testimonial="3"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    Frequently Asked Questions
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Find answers to common questions about our travel services, booking process, and policies.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition duration-300">
+                        <span class="text-lg font-semibold text-travel-blue">How do I book a trip with your agency?</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 leading-relaxed">
+                            Booking with us is simple! You can browse our destinations, select your preferred package, 
+                            customize your itinerary, and complete the booking process online. Our travel experts are 
+                            also available to help you plan the perfect trip.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition duration-300">
+                        <span class="text-lg font-semibold text-travel-blue">What is included in the travel packages?</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 leading-relaxed">
+                            Our packages typically include accommodation, guided tours, transportation, and some meals. 
+                            Each package is clearly detailed with what's included and excluded. We also offer add-on 
+                            services like travel insurance, airport transfers, and special activities.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition duration-300">
+                        <span class="text-lg font-semibold text-travel-blue">Can I cancel or modify my booking?</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes, you can cancel or modify your booking based on our cancellation policy. 
+                            Cancellations made 30+ days before departure receive a full refund, 15-29 days 
+                            receive 75% refund, and 7-14 days receive 50% refund. Modifications are subject 
+                            to availability and may incur additional charges.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition duration-300">
+                        <span class="text-lg font-semibold text-travel-blue">Do you provide travel insurance?</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes, we highly recommend travel insurance for all our trips. We partner with 
+                            reputable insurance providers to offer comprehensive coverage including medical 
+                            emergencies, trip cancellation, and baggage protection. Insurance can be added 
+                            during the booking process.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition duration-300">
+                        <span class="text-lg font-semibold text-travel-blue">What safety measures do you have in place?</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 leading-relaxed">
+                            Safety is our top priority. All our guides are certified and trained in safety protocols. 
+                            We maintain 24/7 emergency support, use only verified accommodations and transportation, 
+                            and follow strict safety guidelines. We also monitor travel advisories and adjust 
+                            itineraries when necessary.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 6 -->
+                <div class="faq-item bg-white rounded-lg shadow-md overflow-hidden">
+                    <button class="faq-question w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50 transition duration-300">
+                        <span class="text-lg font-semibold text-travel-blue">Do you offer group discounts?</span>
+                        <i class="fas fa-chevron-down faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-4">
+                        <p class="text-gray-600 leading-relaxed">
+                            Yes! We offer special group discounts for parties of 6 or more people. Group bookings 
+                            can save up to 20% on the total cost. We also provide dedicated group coordinators 
+                            and can customize itineraries for large groups. Contact us for a personalized quote.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-travel-blue mb-6">
+                    Get In Touch
+                </h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto">
+                    Ready to start your next adventure? Contact our travel experts and let us help you plan the perfect trip.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-travel-blue mb-6">Contact Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-travel-blue text-xl mr-4"></i>
+                            <span class="text-gray-700">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-travel-blue text-xl mr-4"></i>
+                            <span class="text-gray-700">info@travelagency.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-travel-blue text-xl mr-4"></i>
+                            <span class="text-gray-700">123 Adventure Street, Travel City, TC 12345</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-travel-blue text-xl mr-4"></i>
+                            <span class="text-gray-700">Mon - Fri: 9:00 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-lg p-8">
+                    <h3 class="text-2xl font-bold text-travel-blue mb-6">Send us a Message</h3>
+                    <form id="contactForm" class="space-y-4">
+                        <div>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-travel-blue">
+                        </div>
+                        <div>
+                            <input type="email" id="email" name="email" placeholder="Your Email" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-travel-blue">
+                        </div>
+                        <div>
+                            <textarea id="message" name="message" rows="4" placeholder="Your Message" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-travel-blue"></textarea>
+                        </div>
+                        <button type="submit" 
+                            class="w-full bg-travel-red text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- lets make footer  -->
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row flex-wrap justify-between items-center mb-8">
+
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-bold">Travel Agency</h3>
+                </div>
+
+                <div class="flex flex-wrap justify-center space-x-8 mb-4 md:mb-0">
+                    <a href="#home" class="text-gray-300 hover:text-white transition duration-300">Home</a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition duration-300">About Us</a>
+                    <a href="#destinations" class="text-gray-300 hover:text-white transition duration-300">Destinations</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition duration-300">Contact Us</a>
+                </div>
+
+                <div class="flex space-x-4">
+                    <a href="" class="text-gray-300">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="" class="text-gray-300">
+                        <i class="fab fa-facebook text-2xl"></i>
+                    </a>
+                    <a href="" class="text-gray-300">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="" class="text-gray-300">
+                        <i class="fab fa-pinterest text-2xl"></i>
+                    </a>
+                </div>
+
+            </div>
+            <div class=" border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2024 Travel Agency. All Rights Reserved - Crafted with ❤️ for Adventurers</p>
+
+                    <div class="flex flex-wrap justify-center space-x-6 text-sm">
+                        <a href="" class="text-gray-400">Privacy Policy</a>
+                        <a href="" class="text-gray-400">Term of Services</a>
+                        <a href="" class="text-gray-400">Cookie Policy</a>
+                        <a href="" class="text-gray-400">Session Policy</a>
+                    </div>
+
+                </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="src/js/api.js"></script>
+    <script src="src/js/components.js"></script>
+    <script src="src/js/index.js"></script>
+
+</body>
+
+</html>
